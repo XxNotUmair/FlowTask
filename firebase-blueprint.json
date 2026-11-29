@@ -1,0 +1,302 @@
+{
+  "entities": {
+    "User": {
+      "title": "WorkflowUser",
+      "description": "Shared workflow manager user profile in the top-level users collection",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["ceo", "manager", "employee"]
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "jobTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "avatarColorHex": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "settings": {
+          "type": "object",
+          "description": "User workspace and notification preferences"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore serverTimestamp()"
+        }
+      },
+      "required": ["uid", "name", "email", "role", "department", "createdAt"]
+    },
+    "Task": {
+      "title": "WorkflowTask",
+      "description": "Shared workflow manager task in the top-level tasks collection",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "assignedTo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignedToName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "assignedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignedByName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["HIGH", "MEDIUM", "LOW", "high", "medium", "low", "High", "Medium", "Low"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending",
+            "In Progress",
+            "In Review",
+            "Completed",
+            "PENDING",
+            "IN_PROGRESS",
+            "IN_REVIEW",
+            "COMPLETED",
+            "NEW",
+            "SCHEDULED",
+            "ONGOING",
+            "FINISHED",
+            "New task",
+            "Scheduled",
+            "In progress",
+            "pending",
+            "todo",
+            "in_progress",
+            "in_review",
+            "completed",
+            "done"
+          ]
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "subtasks": {
+          "type": "array",
+          "description": "Bounded checklist items (max 50)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore serverTimestamp()"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore serverTimestamp() when completed, or null"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "assignedTo",
+        "assignedToName",
+        "assignedBy",
+        "assignedByName",
+        "department",
+        "priority",
+        "status",
+        "createdAt"
+      ]
+    },
+    "TaskComment": {
+      "title": "TaskComment",
+      "description": "Comment or activity entry in /tasks/{taskId}/comments/{commentId}",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "taskId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["ceo", "manager", "employee"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "type": {
+          "type": "string",
+          "enum": ["comment", "activity", "revision"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "taskId", "authorId", "authorName", "authorRole", "text", "type", "createdAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Company department managed by CEO/Admin",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "colorHex": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "createdAt"]
+    },
+    "Note": {
+      "title": "NoteEntity",
+      "description": "Personal user note stored under /users/{userId}/notes/{noteId}",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "project": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "isPinned": {
+          "type": "boolean"
+        },
+        "colorHex": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAtMillis": {
+          "type": "number"
+        },
+        "updatedAtMillis": {
+          "type": "number"
+        }
+      },
+      "required": ["id", "title", "content", "isPinned", "createdAtMillis", "updatedAtMillis"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Shared workflow manager user profiles with role, department, and settings"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Private user notes"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Shared workflow manager tasks filtered by role (ceo, manager, employee)"
+    },
+    "/tasks/{taskId}/comments/{commentId}": {
+      "schema": "TaskComment",
+      "description": "Real-time comments and activity log entries for a task"
+    },
+    "/departments/{deptId}": {
+      "schema": "Department",
+      "description": "Company departments managed by CEO/Admin"
+    }
+  }
+}

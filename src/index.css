@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.print-report {
+  display: none;
+}
+
+html[data-theme="dark"] body {
+  background-color: #0b1220;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/95,
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-slate-50\/70,
+html[data-theme="dark"] .bg-slate-50\/60,
+html[data-theme="dark"] .bg-slate-100,
+html[data-theme="dark"] .bg-slate-100\/60,
+html[data-theme="dark"] .bg-slate-200\/50 {
+  background-color: #111b2b !important;
+}
+
+html[data-theme="dark"] .bg-indigo-50,
+html[data-theme="dark"] .bg-indigo-50\/70,
+html[data-theme="dark"] .bg-indigo-50\/80 {
+  background-color: #1b2940 !important;
+}
+
+html[data-theme="dark"] .bg-amber-50,
+html[data-theme="dark"] .bg-amber-50\/80 {
+  background-color: #30291a !important;
+}
+
+html[data-theme="dark"] .bg-rose-50 {
+  background-color: #321d27 !important;
+}
+
+html[data-theme="dark"] .bg-emerald-50,
+html[data-theme="dark"] .bg-emerald-50\/70 {
+  background-color: #142d29 !important;
+}
+
+html[data-theme="dark"] .bg-violet-50 {
+  background-color: #2a2140 !important;
+}
+
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-800,
+html[data-theme="dark"] .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .text-slate-600,
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-slate-400 {
+  color: #a7b3c5 !important;
+}
+
+html[data-theme="dark"] .text-indigo-700,
+html[data-theme="dark"] .text-indigo-600 {
+  color: #a5b4fc !important;
+}
+
+html[data-theme="dark"] .text-amber-700 {
+  color: #fcd34d !important;
+}
+
+html[data-theme="dark"] .text-rose-600,
+html[data-theme="dark"] .text-rose-700 {
+  color: #fda4af !important;
+}
+
+html[data-theme="dark"] .text-emerald-700,
+html[data-theme="dark"] .text-emerald-600 {
+  color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .border-slate-100,
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-200\/60,
+html[data-theme="dark"] .border-slate-200\/70,
+html[data-theme="dark"] .border-slate-200\/80,
+html[data-theme="dark"] .border-slate-300 {
+  border-color: #29364a !important;
+}
+
+html[data-theme="dark"] .border-indigo-100,
+html[data-theme="dark"] .border-amber-100,
+html[data-theme="dark"] .border-rose-100,
+html[data-theme="dark"] .border-emerald-100,
+html[data-theme="dark"] .border-violet-100 {
+  border-color: #34445e !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #8290a5;
+}
+
+.markdown-preview > * + * {
+  margin-top: 0.65rem;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3 {
+  margin: 0.9rem 0 0.4rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.markdown-preview h1 {
+  font-size: 1.25rem;
+}
+
+.markdown-preview h2 {
+  font-size: 1.1rem;
+}
+
+.markdown-preview h3 {
+  font-size: 1rem;
+}
+
+.markdown-preview ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+
+.markdown-preview ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+
+.markdown-preview a {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+
+.markdown-preview pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: #0f172a;
+  padding: 0.8rem;
+  color: #e2e8f0;
+}
+
+.markdown-preview :not(pre) > code {
+  border-radius: 0.25rem;
+  background: #f1f5f9;
+  padding: 0.1rem 0.3rem;
+}
+
+html[data-theme="dark"] .markdown-preview h1,
+html[data-theme="dark"] .markdown-preview h2,
+html[data-theme="dark"] .markdown-preview h3 {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .markdown-preview :not(pre) > code {
+  background: #263248;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 16mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111827 !important;
+    font-size: 10pt;
+  }
+
+  header,
+  aside,
+  nav,
+  button,
+  input,
+  select,
+  textarea,
+  [role="dialog"],
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .bg-white,
+  .bg-slate-50,
+  .bg-slate-100\/60 {
+    background: #fff !important;
+  }
+
+  .shadow-xs,
+  .shadow-2xs,
+  .shadow-sm,
+  .shadow-md {
+    box-shadow: none !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .min-h-screen > * {
+    display: none !important;
+  }
+
+  .min-h-screen > .print-report {
+    display: block !important;
+    color: #111827 !important;
+    font-family: Arial, sans-serif;
+  }
+
+  .print-report h1 {
+    margin: 0 0 0.25rem;
+    font-size: 22pt;
+  }
+
+  .print-report h2 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 14pt;
+  }
+
+  .print-report p {
+    color: #475569 !important;
+    font-size: 9pt;
+  }
+
+  .print-report table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+
+  .print-report th,
+  .print-report td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-report th {
+    background: #f1f5f9 !important;
+    font-weight: 700;
+  }
+}

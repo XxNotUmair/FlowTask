@@ -1,0 +1,42 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function memberDoc(companyId) {
+      return firestore.get(/databases/(default)/documents/companies/$(companyId)/members/$(request.auth.uid));
+    }
+
+    function activeMember(companyId) {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/companies/$(companyId)/members/$(request.auth.uid))
+        && (!('isActive' in memberDoc(companyId).data) || memberDoc(companyId).data.isActive == true);
+    }
+
+    function taskDoc(companyId, taskId) {
+      return firestore.get(/databases/(default)/documents/companies/$(companyId)/tasks/$(taskId));
+    }
+
+    function canAccessTask(companyId, taskId) {
+      return firestore.exists(/databases/(default)/documents/companies/$(companyId)/tasks/$(taskId))
+        && activeMember(companyId)
+        && (
+          memberDoc(companyId).data.role == 'ceo'
+          || (
+            memberDoc(companyId).data.role == 'manager'
+            && taskDoc(companyId, taskId).data.department == memberDoc(companyId).data.department
+          )
+          || taskDoc(companyId, taskId).data.assignedTo == request.auth.uid
+        );
+    }
+
+    match /companies/{companyId}/tasks/{taskId}/attachments/{uid}/{fileName} {
+      allow read: if canAccessTask(companyId, taskId);
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && canAccessTask(companyId, taskId)
+        && request.resource.size <= 25 * 1024 * 1024;
+      allow delete: if request.auth != null
+        && canAccessTask(companyId, taskId)
+        && (request.auth.uid == uid || memberDoc(companyId).data.role == 'ceo');
+    }
+  }
+}

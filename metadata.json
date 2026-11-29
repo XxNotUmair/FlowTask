@@ -1,0 +1,6 @@
+{
+  "name": "FlowTask Web",
+  "description": "Responsive web dashboard for FlowTask syncing live tasks, projects, schedules, and notes with Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
